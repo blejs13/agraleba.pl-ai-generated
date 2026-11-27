@@ -17,8 +17,8 @@ window.SITE_CONFIG = {
   },
   about: {
     enabled: true,
-    heading: "Miejsce z oddechem",
-    text: "Zapraszamy do kameralnego domu gościnnego w centrum Łeby. Zieleń ogrodu daje wytchnienie, a plaża, port i najważniejsze atrakcje są w zasięgu krótkiego spaceru."
+    heading: "O miejscu",
+    text: "Od wielu lat przyjmujemy gości w naszym domu. Pokoje są proste, czyste i zadbane, a zieleń ogrodu pozwala odpocząć po dniu na plaży. Port, plaża i las są w zasięgu krótkiego spaceru."
   },
   garden: {
     enabled: true,

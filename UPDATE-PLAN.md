@@ -14,7 +14,8 @@
 - [x] Zaktualizować odległości (2026-11-28, dane od użytkownika): las 50 m, port 350 m, plaża 700 m, dworzec PKP 850 m, ruchome wydmy 8 km.
 - [x] Baner: „8 km do wydm” zamiast „50 m do lasu” (las zostaje w sekcji dojazdu).
 - [x] Mapa bez karty wizytówki Google z nazwą i oceną (zapytanie po współrzędnych).
-- [ ] Zmienić nagłówek „Miejsce z oddechem” — do uzgodnienia z właścicielką.
+- [x] Nagłówek „O miejscu” zamiast „Miejsce z oddechem”; tekst o wieloletnim przyjmowaniu gości i prostych, czystych, zadbanych pokojach.
+- [x] Usunąć małe nadtytuły nad nagłówkami sekcji (zostaje tylko „Łeba · pokoje gościnne” w banerze).
 - [ ] Potwierdzić aktualność rachunku.
 
 Zmiany dotyczą wersji lokalnej, bez wdrożenia i bez commita.
