@@ -12,6 +12,9 @@
 - [x] Dodać opis pracowni ceramicznej właścicielki i ceramicznych dekoracji ścian oraz ogrodu.
 - [x] Zmienić sekcję ogrodu na „Ogród i sztuka”: ręcznie robiona sztuka na posesji, nie tylko ceramika.
 - [x] Zaktualizować odległości (2026-11-28, dane od użytkownika): las 50 m, port 350 m, plaża 700 m, dworzec PKP 850 m, ruchome wydmy 8 km.
+- [x] Baner: „8 km do wydm” zamiast „50 m do lasu” (las zostaje w sekcji dojazdu).
+- [x] Mapa bez karty wizytówki Google z nazwą i oceną (zapytanie po współrzędnych).
+- [ ] Zmienić nagłówek „Miejsce z oddechem” — do uzgodnienia z właścicielką.
 - [ ] Potwierdzić aktualność rachunku.
 
 Zmiany dotyczą wersji lokalnej, bez wdrożenia i bez commita.

@@ -121,7 +121,7 @@ window.SITE_CONFIG = {
   map: {
     enabled: true,
     heading: "Tutaj zaczyna się Twój odpoczynek",
-    embedUrl: "https://maps.google.com/maps?q=Agra%20Zielony%20Ogr%C3%B3d+(Zielony%20Ogr%C3%B3d)&ll=54.735,17.50&ie=UTF8&t=&z=11&iwloc=B&output=embed"
+    embedUrl: "https://maps.google.com/maps?q=54.762329,17.556752&ll=54.735,17.50&ie=UTF8&t=&z=11&output=embed"
   },
   payment: {
     enabled: true,
