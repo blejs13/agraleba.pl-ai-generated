@@ -4,12 +4,14 @@
 - [x] Naprawić wyznaczanie trasy i dodać mapę na dole strony.
 - [x] Dodać dane przelewu ze starej strony oraz kopiowanie numeru konta.
 - [x] Uzupełnić stronę zdjęciami obiektu i animacją pojawiania się sekcji.
-- [x] Dodać losowe opinie z konfiguracji: tekst, gwiazdki, źródło; automatyczna rotacja z pauzą.
+- [x] Dodać opinie z konfiguracji: tekst, gwiazdki, źródło; losowa pierwsza opinia, potem kolejne po kolei w nieskończonej pętli.
 - [x] Sprawdzić desktop, telefon, przełączniki modułów i ograniczenie animacji.
 - [x] Dodać link Booking.com obok telefonu w cenniku.
 - [x] Dodać pięć opinii przekazanych przez użytkownika z ocenami Booking.com w skali /10.
 - [x] Pokazać ocenę Booking.com 8,3/10 z 54 opinii, aktualizowaną ręcznie w konfiguracji.
 - [x] Dodać opis pracowni ceramicznej właścicielki i ceramicznych dekoracji ścian oraz ogrodu.
+- [x] Zmienić sekcję ogrodu na „Ogród i sztuka”: ręcznie robiona sztuka na posesji, nie tylko ceramika.
+- [x] Zaktualizować odległości (2026-11-28, dane od użytkownika): las 50 m, port 350 m, plaża 700 m, dworzec PKP 850 m, ruchome wydmy 8 km.
 - [ ] Potwierdzić aktualność rachunku.
 
 Zmiany dotyczą wersji lokalnej, bez wdrożenia i bez commita.
@@ -49,7 +51,7 @@ Pomiary przy 320/390/701/768/1000/1024/1440/1920 px: brak poziomego przepełnien
 
 - Opinie Booking.com: pięć cytatów i oceny 10/10, 10/10, 9/10, 8/10, 8/10; podsumowanie 8,3/10 i 54 opinie. Dane przekazane 2026-09-24 przez użytkownika, bez niezależnej weryfikacji serwisu. Sekcja i link menu widoczne; przełączanie działa; brak poziomego przepełnienia przy 320/390/1024/1440 px.
 - Układ bez poziomego przewijania przy 320, 390, 768 i 1440 px; telefon widoczny obok menu mobilnego.
-- Rotacja opinii, pauza, brak kolejnych powtórzeń i stabilna wysokość przetestowane na danych tylko w pamięci przeglądarki. Pusta lista ukrywa moduł; pojedynczy wpis nie ma kontrolek; niepoprawne oceny są pomijane.
+- Rotacja opinii (2026-11-28): losowy start, potem kolejność cykliczna; nie zatrzymuje się po najechaniu kursorem, kliknięciu ani przewinięciu; wstrzymana tylko w karcie w tle. Pusta lista ukrywa moduł; pojedynczy wpis nie ma kontrolek; niepoprawne oceny są pomijane.
 - Sprawdzone wyłączanie nowych modułów, ograniczone animacje, menu i wczytywanie zdjęć ogrodu.
 - Kopiowanie rachunku i awaryjne zaznaczenie tekstu przetestowane z kontrolowanym API schowka; uprawnienia rzeczywistego schowka zależą od przeglądarki.
 - Sprawdzone adresy Booking.com i trasy. Mapa Google jest teraz tworzona automatycznie bez przycisku, zgodnie z prośbą użytkownika; zoom 10, środek 54.735, 17.50 dla widoku Łeby z jeziorami. Test przy 390/1440 px: ramka powstaje bez interakcji, poprawne parametry, brak błędów JavaScript i poziomego przepełnienia. Pod mapą pozostaje informacja o przekazaniu adresu IP do Google; wymagania prywatności należy ocenić przed publikacją.

@@ -146,7 +146,6 @@ function setupReviews() {
     section.hidden = true;
     return;
   }
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const summary = settings.summary;
   const summaryElement = document.querySelector("#reviews-summary");
   const formatScore = (value) => value.toLocaleString("pl-PL");
@@ -156,12 +155,6 @@ function setupReviews() {
     summaryElement.hidden = false;
   }
   const interval = Number.isFinite(settings.intervalMs) ? Math.max(3000, settings.intervalMs) : 3000;
-  let visible = false;
-  let hovered = false;
-  let focused = false;
-  let timer;
-  let current = -1;
-  let remaining = [];
 
   const slides = items.map((item) => {
     const slide = document.createElement("figure");
@@ -193,47 +186,23 @@ function setupReviews() {
     return slide;
   });
 
-  function showNext() {
-    if (!remaining.length) remaining = items.map((item, index) => index);
-    const choices = remaining.filter((index) => index !== current);
-    const chosen = choices.length ? choices[Math.floor(Math.random() * choices.length)] : remaining[0];
-    remaining = remaining.filter((index) => index !== chosen);
-    current = chosen;
-    slides.forEach((slide, index) => {
-      const active = index === current;
+  let current = Math.floor(Math.random() * slides.length);
+
+  function show(index) {
+    current = index;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
       slide.classList.toggle("is-active", active);
       slide.setAttribute("aria-hidden", String(!active));
     });
   }
 
-  function schedule() {
-    clearTimeout(timer);
-    if (items.length > 1 && !reducedMotion.matches && visible && !hovered && !focused && !document.hidden) {
-      timer = setTimeout(() => { showNext(); schedule(); }, interval);
-    }
+  show(current);
+  if (slides.length > 1) {
+    setInterval(() => {
+      if (!document.hidden) show((current + 1) % slides.length);
+    }, interval);
   }
-
-  section.addEventListener("mouseenter", () => { hovered = true; schedule(); });
-  section.addEventListener("mouseleave", () => { hovered = false; schedule(); });
-  section.addEventListener("focusin", () => { focused = true; schedule(); });
-  section.addEventListener("focusout", (event) => {
-    if (!section.contains(event.relatedTarget)) {
-      focused = false;
-      schedule();
-    }
-  });
-  document.addEventListener("visibilitychange", schedule);
-  reducedMotion.addEventListener("change", schedule);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      schedule();
-    }, { threshold: 0.2 }).observe(section);
-  } else {
-    visible = true;
-  }
-  showNext();
-  schedule();
 }
 
 function createPicture(entry) {

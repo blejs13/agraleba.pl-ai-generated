@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
     enabled: true,
     eyebrow: "Łeba · pokoje gościnne",
     heading: "Zielony Ogród",
-    lead: "Pokoje gościnne 600 metrów od plaży, z ogrodem i bezpłatnym parkingiem.",
+    lead: "Pokoje gościnne 700 metrów od plaży, z ogrodem i bezpłatnym parkingiem.",
     image: "assets/images/ogrod-01.jpg"
   },
   about: {
@@ -22,8 +22,8 @@ window.SITE_CONFIG = {
   },
   garden: {
     enabled: true,
-    heading: "Ogród pełen ceramiki",
-    text: "Pracownia ceramiczna właścicielki nadaje temu miejscu wyjątkowy charakter. Ceramika zdobi ściany i zakątki ogrodu.",
+    heading: "Ogród i sztuka",
+    text: "Na terenie posesji czeka na Ciebie sztuka tworzona ręcznie: ceramika z pracowni właścicielki, rzeźby i ozdoby ukryte wśród zieleni. Warto zajrzeć w każdy zakątek ogrodu.",
     images: [
       { src: "assets/images/ogrod-09.jpg", mobileSrc: "assets/images/mobile/ogrod-09.jpg", alt: "Ozdobne figury ptaków wśród kwiatów na tle balkonów", caption: "Ogrodowe rzeźby" },
       { src: "assets/images/ceramika-02.jpg", mobileSrc: "assets/images/mobile/ceramika-02.jpg", alt: "Ceramiczna dekoracja z kwiatami na ścianie przy drzwiach pokojów", caption: "Ceramika na ścianach" },
@@ -93,9 +93,11 @@ window.SITE_CONFIG = {
     addressInline: "ul. Wojska Polskiego 17, Łeba",
     mapUrl: "https://www.google.com/maps/dir/?api=1&destination=54.762329%2C17.556752",
     distances: [
-      { label: "Plaża", value: "600 m" },
-      { label: "Promenada portowa", value: "300 m" },
-      { label: "Dworzec PKP", value: "600 m" }
+      { label: "Las", value: "50 m" },
+      { label: "Port", value: "350 m" },
+      { label: "Plaża", value: "700 m" },
+      { label: "Dworzec PKP", value: "850 m" },
+      { label: "Ruchome wydmy", value: "8 km" }
     ]
   },
   reviews: {
