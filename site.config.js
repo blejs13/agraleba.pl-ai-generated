@@ -1,6 +1,6 @@
 window.SITE_CONFIG = {
   site: {
-    name: "Zielony Ogród",
+    name: "AGRA Zielony Ogród",
     tagline: "Pokoje gościnne w Łebie"
   },
   booking: {
@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   hero: {
     enabled: true,
     eyebrow: "Łeba · pokoje gościnne",
-    heading: "Zielony Ogród",
+    heading: "AGRA Zielony Ogród",
     lead: "Pokoje gościnne 700 metrów od plaży, z ogrodem i bezpłatnym parkingiem.",
     image: "assets/images/ogrod-01.jpg"
   },
