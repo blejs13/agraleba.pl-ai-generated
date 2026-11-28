@@ -196,28 +196,41 @@ function setupMap() {
 }
 
 function setupReveals() {
-  const sections = [...document.querySelectorAll("main > section:not(.hero)")];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!("IntersectionObserver" in window) || reducedMotion.matches) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove("reveal-pending");
-        observer.unobserve(entry.target);
+  if (reducedMotion.matches) return;
+  let pending = [...document.querySelectorAll("main > section:not(.hero)")].filter((section) => !section.hidden);
+  pending.forEach((section) => section.classList.add("reveal", "reveal-pending"));
+  let frame = 0;
+
+  // Reveal every section that is in view or already scrolled past; fast flicks on
+  // mobile can skip intersection events, which would leave sections invisible.
+  function reveal(all = false) {
+    frame = 0;
+    const limit = window.innerHeight - 80;
+    pending = pending.filter((section) => {
+      if (all || section.getBoundingClientRect().top < limit) {
+        section.classList.remove("reveal-pending");
+        return false;
       }
+      return true;
     });
-  }, { threshold: 0, rootMargin: "0px 0px -120px 0px" });
-  sections.filter((section) => !section.hidden).forEach((section) => {
-    section.classList.add("reveal", "reveal-pending");
-    observer.observe(section);
-  });
+    if (!pending.length) {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(() => reveal());
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
   document.addEventListener("focusin", (event) => event.target.closest(".reveal")?.classList.remove("reveal-pending"));
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) {
-      sections.forEach((section) => section.classList.remove("reveal-pending"));
-      observer.disconnect();
-    }
+    if (reducedMotion.matches) reveal(true);
   });
+  reveal();
 }
 
 function setupReviews() {

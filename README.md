@@ -115,7 +115,7 @@ The five current quotes and the Booking aggregate of 8.3/10 from 54 reviews were
 
 `reviews.intervalMs` is currently set to 5000 ms (the minimum and fallback remain 3000 ms). The first review is chosen at random; the rest follow in configuration order and loop indefinitely. Reviews crossfade over 1.2 seconds and have no navigation buttons. Rotation does not pause on hover, focus, or scroll; it only skips changes while the tab is in the background. A single review stays static; empty or invalid lists hide the section and its navigation link. When reduced motion is preferred, reviews still rotate but switch instantly without the crossfade.
 
-Sections reveal once when scrolled into view. Reduced-motion preferences disable reveal animations. No external animation library is required. The implementation checklist is in `UPDATE-PLAN.md`.
+Sections reveal once when scrolled into view. The check runs on scroll and resize (one per animation frame) and reveals every section whose top is above the lower edge of the viewport, including sections already scrolled past; an `IntersectionObserver` alone missed sections during fast flicks on iOS and left blank white areas. Reduced-motion preferences disable reveal animations. No external animation library is required. The implementation checklist is in `UPDATE-PLAN.md`.
 
 `rooms.images` defines the room photographs (rooms and bathroom only) using `src`, optional `mobileSrc`, and `alt`. They are shown in a smaller carousel without captions, beside the amenities on desktop and above them on mobile; frames are 3:2 and show the whole photograph. `rooms.amenityGroups` contains headings and lists of amenities.
 

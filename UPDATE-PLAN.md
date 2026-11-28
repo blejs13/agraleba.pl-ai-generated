@@ -23,6 +23,7 @@
 - [x] Baner: „Zielony Ogród” (EN „Green Garden”, DE „Grüner Garten”); nagłówek strony i stopka: „AGRA Zielony Ogród” bez tłumaczenia.
 - [x] SEO: tytuł i opis pod „pokoje/noclegi/wakacje w Łebie”, H1 z frazą, sekcja „Wakacje w Łebie”, rozszerzone dane strukturalne, znaczniki geo, lastmod w sitemap.
 - [x] Galeria pokoi: usunięte zdjęcia `pokoj-09`, `pokoj-10`, `pokoj-11` (zostaje 9 zdjęć); przełącznik języka jako flagi.
+- [x] Naprawione puste białe pola na iPhonie po szybkim przewinięciu (sekcje nie pojawiały się).
 - [ ] Po publikacji: zgłosić sitemap w Google Search Console, uzupełnić i zweryfikować profil firmy w Google.
 - [ ] Tłumaczenia EN/DE do przejrzenia przez osobę biegle znającą język.
 - [ ] Potwierdzić aktualność rachunku.
