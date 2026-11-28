@@ -53,7 +53,7 @@ window.SITE_CONFIG = {
       { src: "assets/source/photos/pokoj-11.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-11.jpg", alt: "Pokój z sofą i otwartymi drzwiami na zewnątrz" }
     ],
     amenityGroups: [
-      { heading: "W pokoju", items: ["Prywatna łazienka", "Telewizor", "Lodówka", "Wi-Fi", "Skrytka na klucz"] },
+      { heading: "W pokoju", items: ["Prywatna łazienka", "Telewizor", "Lodówka", "Wi-Fi", "Czajnik", "Skrytka na klucz"] },
       { heading: "Na terenie obiektu", items: ["Bezpłatny parking", "Wspólna kuchnia", "Grill i ogród", "Łóżeczko dziecięce"] }
     ]
   },
