@@ -30,6 +30,7 @@ Use semantic HTML, responsive CSS, and a small vanilla JavaScript rendering laye
 | `index.html` | Page structure, section templates, metadata, and essential fallback content |
 | `styles.css` | Layout, typography, responsive behavior, and visual states |
 | `site.config.js` | Public content, asset references, links, and module visibility settings |
+| `site.i18n.js` | English and German translations of content and interface strings |
 | `app.js` | Configuration validation, DOM updates, conditional rendering, and small interactions |
 | `assets/` | Selected photographs, logos, and other assets used by the new website |
 
@@ -123,6 +124,18 @@ Sections reveal once when scrolled into view. Reduced-motion preferences disable
 Room, garden, contact, and gallery photographs use lazy loading and `<picture>` mobile sources at widths up to 700 px. `contact.image` uses `src`, optional `mobileSrc`, and `alt`; it fills the full-width contact section behind the content, with cover cropping and a 58% black overlay for white text. The background is decorative and hidden from assistive technology; section height follows its content. Gallery frames retain stable dimensions and show the full photograph, including portrait images. The larger image is selected above that breakpoint; the fullscreen dialog reuses the selected variant.
 
 The 16 photographs imported on 2026-09-24 live in `assets/images/{ogrod,ceramika}-NN.jpg`, with matching mobile copies in `assets/images/mobile/`. Progressive JPEGs have a maximum edge of 1800 px (desktop) or 900 px (mobile), are converted to sRGB, and have no EXIF metadata. Both sets together occupy about 9.2 MB instead of 131 MB of originals. The garden section uses `ogrod-09.jpg`, `ceramika-02.jpg`, and legacy photograph `ogrod-05.jpg` in that order, in portrait 2:3 frames. The second frame uses `object-position: 80% center` to keep the wall ceramics visible. The remaining 14 new photographs open the gallery. Original files were verified against a backup outside this repository before moving the import folder out; they are not deployment assets.
+
+### Translations
+
+The site is available in Polish (default), English, and German. `site.i18n.js` is loaded between `site.config.js` and `app.js` and exposes `window.SITE_I18N`:
+
+- `languages.<code>.ui` holds interface strings (navigation, buttons, accessibility labels, page title and description). Polish strings are the fallback for missing keys. Placeholders such as `{count}` are filled at runtime.
+- `languages.<code>.content` overrides fields of `site.config.js`. Objects merge by key; arrays of objects (gallery and garden images, distances, reviews, pricing rows) merge by index, so translated entries must keep the same order and count as in `site.config.js`. A length mismatch is reported with a console warning. Arrays of strings (amenity items) are replaced as a whole.
+- Static HTML text uses `data-i18n="key"` (text content) and `data-i18n-attr="attribute=key;attribute=key"` (attributes). The Polish text in `index.html` remains the no-JavaScript fallback.
+
+The language is chosen with `?lang=en` or `?lang=de` and the header switcher (PL | EN | DE). The choice is stored in `localStorage` and restored on the next visit; the browser language is deliberately not auto-detected so that search crawlers always see Polish at the canonical URL. The script updates `html[lang]`, the title, description, canonical and Open Graph URL, the Google map language (`hl`), and the Booking.com link (`.en-gb.html`, `.de.html`). `index.html` and `sitemap.xml` declare `hreflang` alternates for `/`, `/?lang=en`, and `/?lang=de`.
+
+Translated content is rendered by JavaScript; social preview crawlers that do not run JavaScript will show the Polish metadata. Review quotes are translated and labelled as translated from Polish. Translations were prepared on 2026-11-28 and should be reviewed by a fluent speaker before publication. When adding or reordering photos, reviews, or distances in `site.config.js`, update every language in `site.i18n.js`.
 
 ### Search and sharing metadata
 

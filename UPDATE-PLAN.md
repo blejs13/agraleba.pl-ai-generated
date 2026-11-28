@@ -16,6 +16,9 @@
 - [x] Mapa bez karty wizytówki Google z nazwą i oceną (zapytanie po współrzędnych).
 - [x] Nagłówek „O miejscu” zamiast „Miejsce z oddechem”; tekst o wieloletnim przyjmowaniu gości i prostych, czystych, zadbanych pokojach.
 - [x] Usunąć małe nadtytuły nad nagłówkami sekcji (zostaje tylko „Łeba · pokoje gościnne” w banerze).
+- [x] Wersja 1.0.0 (tag `v1.0.0`) — strona tylko po polsku.
+- [x] Tłumaczenie całej strony na angielski i niemiecki: przełącznik PL | EN | DE, `?lang=`, zapamiętany wybór, hreflang, mapa i Booking w języku strony.
+- [ ] Tłumaczenia EN/DE do przejrzenia przez osobę biegle znającą język.
 - [ ] Potwierdzić aktualność rachunku.
 
 Zmiany dotyczą wersji lokalnej, bez wdrożenia i bez commita.

@@ -1,4 +1,92 @@
-const config = window.SITE_CONFIG;
+const i18n = window.SITE_I18N || { defaultLanguage: "pl", languages: { pl: {} } };
+const defaultLanguage = i18n.defaultLanguage;
+const language = pickLanguage();
+const languageSettings = i18n.languages[language];
+const ui = { ...i18n.languages[defaultLanguage].ui, ...languageSettings.ui };
+const config = mergeContent(window.SITE_CONFIG, languageSettings.content, "content");
+
+function pickLanguage() {
+  const available = Object.keys(i18n.languages);
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  let stored = null;
+  try {
+    if (available.includes(requested)) localStorage.setItem("language", requested);
+    stored = localStorage.getItem("language");
+  } catch {}
+  if (available.includes(requested)) return requested;
+  return available.includes(stored) ? stored : defaultLanguage;
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function mergeContent(base, override, path) {
+  if (override === undefined) return base;
+  if (Array.isArray(base) && Array.isArray(override) && base.every(isPlainObject)) {
+    if (override.length !== base.length) {
+      console.warn(`[i18n] ${language}.${path}: ${override.length} entries, expected ${base.length}.`);
+    }
+    return base.map((item, index) => mergeContent(item, override[index], `${path}[${index}]`));
+  }
+  if (isPlainObject(base) && isPlainObject(override)) {
+    const merged = { ...base };
+    Object.keys(override).forEach((key) => {
+      merged[key] = mergeContent(base[key], override[key], `${path}.${key}`);
+    });
+    return merged;
+  }
+  return override;
+}
+
+function t(key, values = {}) {
+  const text = ui[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    if (ui[element.dataset.i18n] !== undefined) element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach((element) => {
+    element.dataset.i18nAttr.split(";").forEach((pair) => {
+      const [attribute, key] = pair.split("=");
+      if (ui[key] !== undefined) element.setAttribute(attribute, t(key));
+    });
+  });
+
+  const pageUrl = new URL(document.querySelector('link[rel="canonical"]').href);
+  pageUrl.search = language === defaultLanguage ? "" : `?lang=${language}`;
+  const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute("content", value);
+  document.title = t("meta.title");
+  document.querySelector('link[rel="canonical"]').href = pageUrl.href;
+  setMeta('meta[name="description"]', t("meta.description"));
+  ["og", "twitter"].forEach((prefix) => {
+    const attribute = prefix === "og" ? "property" : "name";
+    setMeta(`meta[${attribute}="${prefix}:title"]`, t("meta.title"));
+    setMeta(`meta[${attribute}="${prefix}:description"]`, t("meta.description"));
+    setMeta(`meta[${attribute}="${prefix}:image:alt"]`, t("meta.imageAlt"));
+  });
+  setMeta('meta[property="og:url"]', pageUrl.href);
+  if (languageSettings.ogLocale) setMeta('meta[property="og:locale"]', languageSettings.ogLocale);
+
+  const visibleUrl = new URL(window.location.href);
+  visibleUrl.searchParams.delete("lang");
+  if (language !== defaultLanguage) visibleUrl.searchParams.set("lang", language);
+  if (visibleUrl.href !== window.location.href) history.replaceState(null, "", visibleUrl);
+
+  document.querySelectorAll("[data-language]").forEach((link) => {
+    if (link.dataset.language === language) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+    link.addEventListener("click", () => {
+      link.href = `?lang=${link.dataset.language}${window.location.hash}`;
+    });
+  });
+}
 
 function getValue(path) {
   return path.split(".").reduce((value, key) => value?.[key], config);
@@ -79,11 +167,11 @@ function setupPayment() {
     const status = document.querySelector("#copy-status");
     try {
       await navigator.clipboard.writeText(account.replace(/\s/g, ""));
-      status.textContent = "Numer rachunku skopiowany.";
+      status.textContent = t("copied");
     } catch {
       input.focus();
       input.select();
-      status.textContent = "Zaznaczono numer. Skopiuj go z pola rachunku.";
+      status.textContent = t("copyFallback");
     }
   });
 }
@@ -98,8 +186,9 @@ function setupMap() {
     return;
   }
   if (!config.map?.enabled) return;
+  url.searchParams.set("hl", language);
   const frame = document.createElement("iframe");
-  frame.title = "Mapa Łeby i jezior Łebsko oraz Sarbsko z lokalizacją Zielonego Ogrodu";
+  frame.title = t("mapTitle");
   frame.src = url.href;
   frame.referrerPolicy = "no-referrer-when-downgrade";
   frame.allowFullscreen = true;
@@ -148,10 +237,10 @@ function setupReviews() {
   }
   const summary = settings.summary;
   const summaryElement = document.querySelector("#reviews-summary");
-  const formatScore = (value) => value.toLocaleString("pl-PL");
+  const formatScore = (value) => value.toLocaleString(languageSettings.locale || language);
   if (summary && hasScore(summary) && Number.isInteger(summary.count) && summary.count > 0 &&
     typeof summary.source === "string" && summary.source.trim()) {
-    summaryElement.textContent = `${summary.source}: ${formatScore(summary.score)}/${formatScore(summary.maxScore)} · Liczba opinii: ${summary.count}`;
+    summaryElement.textContent = t("reviewsSummary", { source: summary.source, score: formatScore(summary.score), max: formatScore(summary.maxScore), count: summary.count });
     summaryElement.hidden = false;
   }
   const interval = Number.isFinite(settings.intervalMs) ? Math.max(3000, settings.intervalMs) : 3000;
@@ -163,7 +252,7 @@ function setupReviews() {
     if (hasScore(item)) {
       stars.className = "review-score";
       stars.textContent = `${formatScore(item.score)}/${formatScore(item.maxScore)}`;
-      stars.setAttribute("aria-label", `Ocena ${formatScore(item.score)} na ${formatScore(item.maxScore)}`);
+      stars.setAttribute("aria-label", t("reviewScore", { score: formatScore(item.score), max: formatScore(item.maxScore) }));
       const icon = document.createElement("img");
       icon.src = "assets/icons/star.svg";
       icon.alt = "";
@@ -173,14 +262,14 @@ function setupReviews() {
     } else {
       stars.className = "review-stars";
       stars.setAttribute("role", "img");
-      stars.setAttribute("aria-label", `${item.stars} z 5 gwiazdek`);
+      stars.setAttribute("aria-label", t("reviewStars", { stars: item.stars }));
       stars.textContent = "★".repeat(item.stars) + "☆".repeat(5 - item.stars);
     }
     const quote = document.createElement("blockquote");
     quote.textContent = item.text;
     const caption = document.createElement("figcaption");
     const author = typeof item.author === "string" ? item.author.trim() : "";
-    caption.textContent = author ? `${author} · ${item.source}` : item.source;
+    caption.textContent = [author, item.source, t("reviewTranslated")].filter(Boolean).join(" · ");
     slide.append(stars, quote, caption);
     stage.append(slide);
     return slide;
@@ -284,8 +373,8 @@ function renderGallery() {
     const button = document.createElement("button");
     button.className = "gallery-slide";
     button.type = "button";
-    button.setAttribute("aria-label", `Zdjęcie ${index + 1} z ${images.length}. Powiększ: ${image.caption}`);
-    button.title = `Powiększ zdjęcie: ${image.caption}`;
+    button.setAttribute("aria-label", t("gallerySlide", { index: index + 1, total: images.length, caption: image.caption }));
+    button.title = t("galleryEnlarge", { caption: image.caption });
     button.append(createPicture(image));
     button.addEventListener("click", () => {
       lightboxImage.src = button.querySelector("img").currentSrc || image.src;
@@ -355,7 +444,7 @@ function setupMenu() {
   const toggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".main-nav");
   function setMenuOpen(isOpen) {
-    const label = isOpen ? "Zamknij menu" : "Otwórz menu";
+    const label = t(isOpen ? "menuClose" : "menuOpen");
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
@@ -377,6 +466,7 @@ function setupMenu() {
   window.matchMedia("(min-width: 1001px)").addEventListener("change", () => setMenuOpen(false));
 }
 
+applyLanguage();
 bindContent();
 toggleSections();
 renderRooms();
