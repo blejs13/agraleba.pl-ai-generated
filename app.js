@@ -315,7 +315,12 @@ function createPicture(entry) {
 
 function renderRooms() {
   if (!config.rooms?.enabled) return;
-  document.querySelector("#room-photo").append(createPicture(config.rooms.image));
+  const images = (config.rooms.images || []).filter((image) => image?.src);
+  if (images.length) {
+    setupCarousel(document.querySelector("#room-carousel"), images);
+  } else {
+    document.querySelector("#room-carousel").hidden = true;
+  }
   config.rooms.amenityGroups.forEach((group) => {
     const container = document.createElement("div");
     const heading = document.createElement("h3");
@@ -345,7 +350,7 @@ function renderPrices() {
 function renderGallery() {
   const usedImages = new Set([
     ...(config.hero?.enabled ? [config.hero.image] : []),
-    ...(config.rooms?.enabled ? [config.rooms.image?.src] : []),
+    ...(config.rooms?.enabled ? (config.rooms.images || []).map((image) => image?.src) : []),
     ...(config.contact?.enabled ? [config.contact.image?.src] : []),
     ...(config.garden?.enabled ? config.garden.images.map((image) => image.src) : [])
   ]);
@@ -358,11 +363,29 @@ function renderGallery() {
     document.querySelector("#galeria").hidden = true;
     return;
   }
-  const track = document.querySelector("#gallery-track");
-  const previous = document.querySelector("#gallery-prev");
-  const next = document.querySelector("#gallery-next");
-  const counter = document.querySelector("#gallery-counter");
-  const caption = document.querySelector("#gallery-caption");
+  setupCarousel(document.querySelector("#gallery-carousel"), images);
+}
+
+function setupLightbox() {
+  const lightbox = document.querySelector("#lightbox");
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      lightbox.close();
+    }
+  });
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+}
+
+function setupCarousel(root, images) {
+  const track = root.querySelector(".gallery-track");
+  const previous = root.querySelector(".gallery-prev");
+  const next = root.querySelector(".gallery-next");
+  const counter = root.querySelector(".gallery-counter");
+  const caption = root.querySelector(".gallery-caption");
   const lightbox = document.querySelector("#lightbox");
   const lightboxImage = lightbox.querySelector(":scope > img");
   const lightboxCaption = lightbox.querySelector("p");
@@ -370,16 +393,18 @@ function renderGallery() {
   let current = 0;
 
   const slides = images.map((image, index) => {
+    const label = image.caption || image.alt;
     const button = document.createElement("button");
     button.className = "gallery-slide";
     button.type = "button";
-    button.setAttribute("aria-label", t("gallerySlide", { index: index + 1, total: images.length, caption: image.caption }));
-    button.title = t("galleryEnlarge", { caption: image.caption });
+    button.setAttribute("aria-label", t("gallerySlide", { index: index + 1, total: images.length, caption: label }));
+    button.title = t("galleryEnlarge", { caption: label });
     button.append(createPicture(image));
     button.addEventListener("click", () => {
       lightboxImage.src = button.querySelector("img").currentSrc || image.src;
       lightboxImage.alt = image.alt;
-      lightboxCaption.textContent = image.caption;
+      lightboxCaption.textContent = image.caption || "";
+      lightboxCaption.hidden = !image.caption;
       lightbox.showModal();
     });
     track.append(button);
@@ -388,7 +413,7 @@ function renderGallery() {
 
   function updateControls() {
     counter.textContent = `${current + 1} / ${images.length}`;
-    caption.textContent = images[current].caption;
+    if (caption) caption.textContent = images[current].caption || "";
     previous.disabled = current === 0;
     next.disabled = current === images.length - 1;
     slides.forEach((slide, index) => { slide.tabIndex = index === current ? 0 : -1; });
@@ -418,17 +443,6 @@ function renderGallery() {
   });
   new ResizeObserver(() => track.scrollTo({ left: current * track.clientWidth, behavior: "instant" })).observe(track);
   updateControls();
-
-  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-  lightbox.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      lightbox.close();
-    }
-  });
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) lightbox.close();
-  });
 }
 
 function renderDistances() {
@@ -476,6 +490,7 @@ if (config.contact?.enabled && config.contact.image?.src) {
   contactPhoto.hidden = false;
 }
 renderPrices();
+setupLightbox();
 renderGallery();
 renderDistances();
 setupMenu();

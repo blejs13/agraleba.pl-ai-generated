@@ -154,7 +154,16 @@
           </div>
         </div>
         <div class="room-layout">
-          <div id="room-photo" class="room-photo"></div>
+          <div id="room-carousel" class="gallery-carousel room-carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia pokoi" data-i18n-attr="aria-roledescription=galleryRole;aria-label=roomGallery">
+            <div class="gallery-track" tabindex="0" aria-label="Zdjęcia pokoi" data-i18n-attr="aria-label=roomGallery"></div>
+            <div class="gallery-toolbar">
+              <div class="gallery-controls">
+                <button class="icon-button gallery-prev" type="button" aria-label="Poprzednie zdjęcie" title="Poprzednie zdjęcie" data-i18n-attr="aria-label=galleryPrev;title=galleryPrev"><img src="assets/icons/arrow-left.svg" width="20" height="20" alt=""></button>
+                <span class="gallery-counter" role="status" aria-live="polite" aria-atomic="true"></span>
+                <button class="icon-button gallery-next" type="button" aria-label="Następne zdjęcie" title="Następne zdjęcie" data-i18n-attr="aria-label=galleryNext;title=galleryNext"><img src="assets/icons/arrow-right.svg" width="20" height="20" alt=""></button>
+              </div>
+            </div>
+          </div>
           <div id="amenity-groups" class="amenity-groups"></div>
         </div>
       </section>
@@ -176,16 +185,16 @@
           <div>
             <h2 data-bind="gallery.heading">Galeria</h2>
           </div>
-          <p data-bind="gallery.lead">Pokoje, ogród i przestrzeń wspólna.</p>
+          <p data-bind="gallery.lead">Ogród, rękodzieło i przestrzeń wspólna.</p>
         </div>
-        <div class="gallery-carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia obiektu" data-i18n-attr="aria-roledescription=galleryRole;aria-label=galleryRegion">
-          <div id="gallery-track" class="gallery-track" tabindex="0" aria-label="Galeria zdjęć" data-i18n-attr="aria-label=galleryTrack"></div>
+        <div id="gallery-carousel" class="gallery-carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia obiektu" data-i18n-attr="aria-roledescription=galleryRole;aria-label=galleryRegion">
+          <div class="gallery-track" tabindex="0" aria-label="Galeria zdjęć" data-i18n-attr="aria-label=galleryTrack"></div>
           <div class="gallery-toolbar">
-            <p id="gallery-caption" class="gallery-caption"></p>
+            <p class="gallery-caption"></p>
             <div class="gallery-controls">
-              <button id="gallery-prev" class="icon-button" type="button" aria-label="Poprzednie zdjęcie" title="Poprzednie zdjęcie" data-i18n-attr="aria-label=galleryPrev;title=galleryPrev" aria-controls="gallery-track"><img src="assets/icons/arrow-left.svg" width="20" height="20" alt=""></button>
-              <span id="gallery-counter" role="status" aria-live="polite" aria-atomic="true"></span>
-              <button id="gallery-next" class="icon-button" type="button" aria-label="Następne zdjęcie" title="Następne zdjęcie" data-i18n-attr="aria-label=galleryNext;title=galleryNext" aria-controls="gallery-track"><img src="assets/icons/arrow-right.svg" width="20" height="20" alt=""></button>
+              <button class="icon-button gallery-prev" type="button" aria-label="Poprzednie zdjęcie" title="Poprzednie zdjęcie" data-i18n-attr="aria-label=galleryPrev;title=galleryPrev"><img src="assets/icons/arrow-left.svg" width="20" height="20" alt=""></button>
+              <span class="gallery-counter" role="status" aria-live="polite" aria-atomic="true"></span>
+              <button class="icon-button gallery-next" type="button" aria-label="Następne zdjęcie" title="Następne zdjęcie" data-i18n-attr="aria-label=galleryNext;title=galleryNext"><img src="assets/icons/arrow-right.svg" width="20" height="20" alt=""></button>
             </div>
           </div>
         </div>

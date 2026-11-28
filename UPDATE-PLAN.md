@@ -18,6 +18,7 @@
 - [x] Usunąć małe nadtytuły nad nagłówkami sekcji (zostaje tylko „Łeba · pokoje gościnne” w banerze).
 - [x] Wersja 1.0.0 (tag `v1.0.0`) — strona tylko po polsku.
 - [x] Tłumaczenie całej strony na angielski i niemiecki: przełącznik PL | EN | DE, `?lang=`, zapamiętany wybór, hreflang, mapa i Booking w języku strony.
+- [x] Pokoje: mała karuzela 12 zdjęć pokoi i łazienki bez podpisów; galeria: 18 zdjęć reszty obiektu.
 - [ ] Tłumaczenia EN/DE do przejrzenia przez osobę biegle znającą język.
 - [ ] Potwierdzić aktualność rachunku.
 

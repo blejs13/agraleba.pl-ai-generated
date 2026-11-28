@@ -33,11 +33,20 @@ window.SITE_CONFIG = {
   rooms: {
     enabled: true,
     heading: "Pokoje i udogodnienia",
-    image: {
-      src: "assets/source/photos/pokoj-01.jpg",
-      mobileSrc: "assets/source/mobile/photos/pokoj-01.jpg",
-      alt: "Pokój gościnny z podwójnym łóżkiem, stolikiem i telewizorem"
-    },
+    images: [
+      { src: "assets/source/photos/pokoj-01.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-01.jpg", alt: "Pokój gościnny z podwójnym łóżkiem, stolikiem i telewizorem" },
+      { src: "assets/source/photos/pokoj-02.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-02.jpg", alt: "Pokój z podwójnym łóżkiem i stolikiem" },
+      { src: "assets/source/photos/lazienka-01.jpg", mobileSrc: "assets/source/mobile/photos/lazienka-01.jpg", alt: "Łazienka z kabiną prysznicową" },
+      { src: "assets/source/photos/pokoj-03.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-03.jpg", alt: "Pokój z podwójnym łóżkiem i dodatkowym miejscem do spania" },
+      { src: "assets/source/photos/pokoj-04.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-04.jpg", alt: "Wnętrze pokoju gościnnego z łóżkami" },
+      { src: "assets/source/photos/pokoj-05.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-05.jpg", alt: "Jasne wnętrze pokoju gościnnego" },
+      { src: "assets/source/photos/pokoj-06.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-06.jpg", alt: "Pokój z łóżkiem, telewizorem i stolikiem" },
+      { src: "assets/source/photos/pokoj-07.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-07.jpg", alt: "Pokój z okrągłym stolikiem i sofą" },
+      { src: "assets/source/photos/pokoj-08.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-08.jpg", alt: "Łóżko i sofa przy oknie w pokoju gościnnym" },
+      { src: "assets/source/photos/pokoj-09.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-09.jpg", alt: "Wnętrze pokoju z drewnianymi meblami" },
+      { src: "assets/source/photos/pokoj-10.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-10.jpg", alt: "Wyposażenie pokoju gościnnego" },
+      { src: "assets/source/photos/pokoj-11.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-11.jpg", alt: "Pokój z sofą i otwartymi drzwiami na zewnątrz" }
+    ],
     amenityGroups: [
       { heading: "W pokoju", items: ["Prywatna łazienka", "Telewizor", "Lodówka", "Wi-Fi"] },
       { heading: "Na terenie obiektu", items: ["Bezpłatny parking", "Wspólna kuchnia", "Grill i ogród", "Łóżeczko dziecięce"] }
@@ -54,7 +63,7 @@ window.SITE_CONFIG = {
   gallery: {
     enabled: true,
     heading: "Galeria",
-    lead: "Pokoje, ogród i przestrzeń wspólna.",
+    lead: "Ogród, rękodzieło i przestrzeń wspólna.",
     images: [
       { src: "assets/images/ogrod-13.jpg", mobileSrc: "assets/images/mobile/ogrod-13.jpg", alt: "Dom gościnny i ścieżka w ogrodzie z kwitnącą lawendą", caption: "Dom wśród zieleni" },
       { src: "assets/images/ceramika-03.jpg", mobileSrc: "assets/images/mobile/ceramika-03.jpg", alt: "Zbliżenie kolorowych ceramicznych kwiatów na elewacji", caption: "Ceramiczne kwiaty" },
@@ -70,17 +79,6 @@ window.SITE_CONFIG = {
       { src: "assets/images/ceramika-09.jpg", mobileSrc: "assets/images/mobile/ceramika-09.jpg", alt: "Ceramiczne kule i zieleń wzdłuż ścieżki przy altanie", caption: "Zielone ścieżki" },
       { src: "assets/images/ceramika-07.jpg", mobileSrc: "assets/images/mobile/ceramika-07.jpg", alt: "Widok przejścia z ceramicznymi kotami na elewacji", caption: "Ceramika i architektura" },
       { src: "assets/images/ogrod-14.jpg", mobileSrc: "assets/images/mobile/ogrod-14.jpg", alt: "Drewniana pergola porośnięta białymi kwiatami w ogrodzie", caption: "Chwila w ogrodzie" },
-      { src: "assets/source/photos/pokoj-02.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-02.jpg", alt: "Pokój z podwójnym łóżkiem i stolikiem", caption: "Pokoje gościnne" },
-      { src: "assets/source/photos/lazienka-01.jpg", mobileSrc: "assets/source/mobile/photos/lazienka-01.jpg", alt: "Łazienka z kabiną prysznicową", caption: "Prywatna łazienka" },
-      { src: "assets/source/photos/pokoj-03.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-03.jpg", alt: "Pokój z podwójnym łóżkiem i dodatkowym miejscem do spania", caption: "Pobyt z rodziną" },
-      { src: "assets/source/photos/pokoj-04.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-04.jpg", alt: "Wnętrze pokoju gościnnego z łóżkami", caption: "Wnętrza pokojów" },
-      { src: "assets/source/photos/pokoj-05.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-05.jpg", alt: "Jasne wnętrze pokoju gościnnego", caption: "Miejsce na odpoczynek" },
-      { src: "assets/source/photos/pokoj-06.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-06.jpg", alt: "Pokój z łóżkiem, telewizorem i stolikiem", caption: "Wyposażenie pokoju" },
-      { src: "assets/source/photos/pokoj-07.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-07.jpg", alt: "Pokój z okrągłym stolikiem i sofą", caption: "Chwila dla siebie" },
-      { src: "assets/source/photos/pokoj-08.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-08.jpg", alt: "Łóżko i sofa przy oknie w pokoju gościnnym", caption: "Światło poranka" },
-      { src: "assets/source/photos/pokoj-09.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-09.jpg", alt: "Wnętrze pokoju z drewnianymi meblami", caption: "Pokoje Zielonego Ogrodu" },
-      { src: "assets/source/photos/pokoj-10.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-10.jpg", alt: "Wyposażenie pokoju gościnnego", caption: "Wygodny pobyt" },
-      { src: "assets/source/photos/pokoj-11.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-11.jpg", alt: "Pokój z sofą i otwartymi drzwiami na zewnątrz", caption: "Ogród tuż za drzwiami" },
       { src: "assets/source/photos/ogrod-03.jpg", mobileSrc: "assets/source/mobile/photos/ogrod-03.jpg", alt: "Dom gościnny otoczony zielenią i kwiatami", caption: "Zielony Ogród" },
       { src: "assets/source/photos/altana-01.jpg", mobileSrc: "assets/source/mobile/photos/altana-01.jpg", alt: "Stoły i ławki w zadaszonej altanie", caption: "Wspólny czas w altanie" },
       { src: "assets/source/photos/wejscie-01.jpg", mobileSrc: "assets/source/mobile/photos/wejscie-01.jpg", alt: "Wejście z szyldem Zielony Ogród", caption: "Zapraszamy do środka" },
