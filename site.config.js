@@ -47,10 +47,7 @@ window.SITE_CONFIG = {
       { src: "assets/source/photos/pokoj-05.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-05.jpg", alt: "Jasne wnętrze pokoju gościnnego" },
       { src: "assets/source/photos/pokoj-06.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-06.jpg", alt: "Pokój z łóżkiem, telewizorem i stolikiem" },
       { src: "assets/source/photos/pokoj-07.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-07.jpg", alt: "Pokój z okrągłym stolikiem i sofą" },
-      { src: "assets/source/photos/pokoj-08.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-08.jpg", alt: "Łóżko i sofa przy oknie w pokoju gościnnym" },
-      { src: "assets/source/photos/pokoj-09.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-09.jpg", alt: "Wnętrze pokoju z drewnianymi meblami" },
-      { src: "assets/source/photos/pokoj-10.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-10.jpg", alt: "Wyposażenie pokoju gościnnego" },
-      { src: "assets/source/photos/pokoj-11.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-11.jpg", alt: "Pokój z sofą i otwartymi drzwiami na zewnątrz" }
+      { src: "assets/source/photos/pokoj-08.jpg", mobileSrc: "assets/source/mobile/photos/pokoj-08.jpg", alt: "Łóżko i sofa przy oknie w pokoju gościnnym" }
     ],
     amenityGroups: [
       { heading: "W pokoju", items: ["Prywatna łazienka", "Telewizor", "Lodówka", "Wi-Fi", "Czajnik", "Skrytka na klucz"] },

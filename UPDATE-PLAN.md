@@ -18,10 +18,11 @@
 - [x] Usunąć małe nadtytuły nad nagłówkami sekcji (zostaje tylko „Łeba · pokoje gościnne” w banerze).
 - [x] Wersja 1.0.0 (tag `v1.0.0`) — strona tylko po polsku.
 - [x] Tłumaczenie całej strony na angielski i niemiecki: przełącznik PL | EN | DE, `?lang=`, zapamiętany wybór, hreflang, mapa i Booking w języku strony.
-- [x] Pokoje: mała karuzela 12 zdjęć pokoi i łazienki bez podpisów; galeria: 18 zdjęć reszty obiektu.
+- [x] Pokoje: mała karuzela zdjęć pokoi i łazienki bez podpisów; galeria: 18 zdjęć reszty obiektu.
 - [x] Nazwa „AGRA Zielony Ogród” w nagłówku, banerze, stopce, tytule strony i danych dla Google (opisy zdjęć bez zmian).
 - [x] Baner: „Zielony Ogród” (EN „Green Garden”, DE „Grüner Garten”); nagłówek strony i stopka: „AGRA Zielony Ogród” bez tłumaczenia.
 - [x] SEO: tytuł i opis pod „pokoje/noclegi/wakacje w Łebie”, H1 z frazą, sekcja „Wakacje w Łebie”, rozszerzone dane strukturalne, znaczniki geo, lastmod w sitemap.
+- [x] Galeria pokoi: usunięte zdjęcia `pokoj-09`, `pokoj-10`, `pokoj-11` (zostaje 9 zdjęć); przełącznik języka jako flagi.
 - [ ] Po publikacji: zgłosić sitemap w Google Search Console, uzupełnić i zweryfikować profil firmy w Google.
 - [ ] Tłumaczenia EN/DE do przejrzenia przez osobę biegle znającą język.
 - [ ] Potwierdzić aktualność rachunku.

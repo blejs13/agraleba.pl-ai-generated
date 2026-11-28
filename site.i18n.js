@@ -160,10 +160,7 @@ window.SITE_I18N = {
             { alt: "Bright interior of a guest room" },
             { alt: "Room with a bed, a TV and a small table" },
             { alt: "Room with a round table and a sofa" },
-            { alt: "Bed and sofa by the window in a guest room" },
-            { alt: "Room interior with wooden furniture" },
-            { alt: "Guest room furnishings" },
-            { alt: "Room with a sofa and doors open to the outside" }
+            { alt: "Bed and sofa by the window in a guest room" }
           ],
           amenityGroups: [
             { heading: "In the room", items: ["Private bathroom", "TV", "Fridge", "Wi-Fi", "Kettle", "Key safe"] },
@@ -330,10 +327,7 @@ window.SITE_I18N = {
             { alt: "Helles Gästezimmer" },
             { alt: "Zimmer mit Bett, Fernseher und Tisch" },
             { alt: "Zimmer mit rundem Tisch und Sofa" },
-            { alt: "Bett und Sofa am Fenster eines Gästezimmers" },
-            { alt: "Zimmer mit Holzmöbeln" },
-            { alt: "Ausstattung eines Gästezimmers" },
-            { alt: "Zimmer mit Sofa und offener Tür nach draußen" }
+            { alt: "Bett und Sofa am Fenster eines Gästezimmers" }
           ],
           amenityGroups: [
             { heading: "Im Zimmer", items: ["Eigenes Bad", "Fernseher", "Kühlschrank", "WLAN", "Wasserkocher", "Schlüsselsafe"] },
