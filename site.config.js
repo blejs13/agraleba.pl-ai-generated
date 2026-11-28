@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   about: {
     enabled: true,
     heading: "O miejscu",
-    text: "Od wielu lat przyjmujemy gości w naszym domu. Pokoje są proste, czyste i zadbane, a zieleń ogrodu pozwala odpocząć po dniu na plaży. Port, plaża i las są w zasięgu krótkiego spaceru."
+    text: "Od wielu lat przyjmujemy gości w naszym domu. Zieleń ogrodu pozwala odpocząć po dniu na plaży, a w przeszklonej kuchni w altanie przygotujesz posiłek i zjesz go z widokiem na ogród. Port, plaża i las są w zasięgu krótkiego spaceru."
   },
   area: {
     enabled: true,

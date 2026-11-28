@@ -134,7 +134,7 @@ window.SITE_I18N = {
         },
         about: {
           heading: "About the place",
-          text: "For many years we have been welcoming guests into our home. The rooms are simple, clean and well kept, and the green garden is a place to unwind after a day at the beach. The port, the beach and the forest are just a short walk away."
+          text: "For many years we have been welcoming guests into our home. The green garden is a place to unwind after a day at the beach, and in the glazed kitchen in the gazebo you can cook and eat with a view of the garden. The port, the beach and the forest are just a short walk away."
         },
         area: {
           heading: "Holidays in Łeba",
@@ -301,7 +301,7 @@ window.SITE_I18N = {
         },
         about: {
           heading: "Über unser Haus",
-          text: "Seit vielen Jahren empfangen wir Gäste in unserem Haus. Die Zimmer sind schlicht, sauber und gepflegt, und im grünen Garten können Sie sich nach einem Tag am Strand erholen. Hafen, Strand und Wald erreichen Sie in wenigen Gehminuten."
+          text: "Seit vielen Jahren empfangen wir Gäste in unserem Haus. Im grünen Garten können Sie sich nach einem Tag am Strand erholen, und in der verglasten Küche in der Gartenlaube kochen und mit Blick ins Grüne essen. Hafen, Strand und Wald erreichen Sie in wenigen Gehminuten."
         },
         area: {
           heading: "Urlaub in Łeba",
