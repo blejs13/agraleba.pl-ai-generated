@@ -166,7 +166,7 @@ window.SITE_I18N = {
             { alt: "Room with a sofa and doors open to the outside" }
           ],
           amenityGroups: [
-            { heading: "In the room", items: ["Private bathroom", "TV", "Fridge", "Wi-Fi"] },
+            { heading: "In the room", items: ["Private bathroom", "TV", "Fridge", "Wi-Fi", "Key safe"] },
             { heading: "On site", items: ["Free parking", "Shared kitchen", "Barbecue and garden", "Baby cot"] }
           ]
         },
@@ -336,7 +336,7 @@ window.SITE_I18N = {
             { alt: "Zimmer mit Sofa und offener Tür nach draußen" }
           ],
           amenityGroups: [
-            { heading: "Im Zimmer", items: ["Eigenes Bad", "Fernseher", "Kühlschrank", "WLAN"] },
+            { heading: "Im Zimmer", items: ["Eigenes Bad", "Fernseher", "Kühlschrank", "WLAN", "Schlüsselsafe"] },
             { heading: "Auf dem Grundstück", items: ["Kostenloser Parkplatz", "Gemeinschaftsküche", "Grill und Garten", "Kinderbett"] }
           ]
         },
