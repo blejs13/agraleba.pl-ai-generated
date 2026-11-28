@@ -65,6 +65,8 @@ button, a, h1, h2, h3, p { overflow-wrap: anywhere; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--forest-light); font-size: 12px; font-weight: 600; letter-spacing: 0; }
 .eyebrow::before { content: ""; width: 22px; height: 1px; flex: 0 0 22px; background: currentColor; }
 .hero .eyebrow { color: var(--white); }
+h1 .eyebrow { font: 600 12px/1.7 "DM Sans", sans-serif; }
+.area { border-top: 1px solid var(--line); }
 h1, h2, h3 { margin: 0; font-family: "Newsreader", serif; font-weight: 500; letter-spacing: 0; }
 h1 { max-width: 900px; font-size: 88px; line-height: 1.05; }
 h2 { max-width: 660px; font-size: 48px; line-height: 1.15; text-wrap: balance; }

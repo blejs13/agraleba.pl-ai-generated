@@ -10,8 +10,8 @@ window.SITE_CONFIG = {
   },
   hero: {
     enabled: true,
-    eyebrow: "Łeba · pokoje gościnne",
-    heading: "AGRA Zielony Ogród",
+    eyebrow: "Pokoje gościnne w Łebie",
+    heading: "Zielony Ogród",
     lead: "Pokoje gościnne 700 metrów od plaży, z ogrodem i bezpłatnym parkingiem.",
     image: "assets/images/ogrod-01.jpg"
   },
@@ -19,6 +19,11 @@ window.SITE_CONFIG = {
     enabled: true,
     heading: "O miejscu",
     text: "Od wielu lat przyjmujemy gości w naszym domu. Pokoje są proste, czyste i zadbane, a zieleń ogrodu pozwala odpocząć po dniu na plaży. Port, plaża i las są w zasięgu krótkiego spaceru."
+  },
+  area: {
+    enabled: true,
+    heading: "Wakacje w Łebie",
+    text: "Łeba to jedno z najchętniej odwiedzanych miejsc wypoczynku nad Bałtykiem. Od nas pójdziesz pieszo na szeroką, piaszczystą plażę (700 m) i do portu (350 m), a las zaczyna się zaledwie 50 m od domu. Ruchome wydmy Słowińskiego Parku Narodowego są 8 km dalej, a dworzec PKP 850 m od nas, więc na wakacje w Łebie łatwo przyjechać także pociągiem."
   },
   garden: {
     enabled: true,

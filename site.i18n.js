@@ -10,8 +10,8 @@ window.SITE_I18N = {
       locale: "pl-PL",
       ogLocale: "pl_PL",
       ui: {
-        "meta.title": "AGRA Zielony Ogród Łeba | Pokoje gościnne blisko plaży",
-        "meta.description": "AGRA Zielony Ogród w Łebie: pokoje gościnne 700 m od plaży, bezpłatny parking i ogród z ręcznie robioną sztuką. Sprawdź zdjęcia i zapytaj telefonicznie o wolny termin.",
+        "meta.title": "Pokoje w Łebie blisko plaży | AGRA Zielony Ogród",
+        "meta.description": "Noclegi w Łebie: pokoje gościnne z łazienkami 700 m od plaży, w zielonym ogrodzie z bezpłatnym parkingiem. Zaplanuj wakacje w Łebie i zapytaj o wolny termin.",
         "meta.imageAlt": "Dom gościnny Zielony Ogród w Łebie otoczony zielenią i kwitnącą lawendą",
         skipLink: "Przejdź do treści",
         brandHome: "AGRA Zielony Ogród, strona główna",
@@ -69,8 +69,8 @@ window.SITE_I18N = {
       locale: "en-GB",
       ogLocale: "en_GB",
       ui: {
-        "meta.title": "AGRA Zielony Ogród Łeba | Guest rooms near the beach",
-        "meta.description": "AGRA Zielony Ogród in Łeba: guest rooms 700 m from the beach, free parking and a garden full of handmade art. See the photos and call us to check availability.",
+        "meta.title": "Guest rooms in Łeba near the beach | AGRA Zielony Ogród",
+        "meta.description": "Accommodation in Łeba: guest rooms with private bathrooms 700 m from the beach, in a green garden with free parking. Plan your holiday in Łeba and ask about availability.",
         "meta.imageAlt": "Zielony Ogród guest house in Łeba surrounded by greenery and flowering lavender",
         skipLink: "Skip to content",
         brandHome: "AGRA Zielony Ogród, home page",
@@ -128,12 +128,17 @@ window.SITE_I18N = {
           callToAction: "Ask about availability"
         },
         hero: {
-          eyebrow: "Łeba · guest rooms",
+          eyebrow: "Guest rooms in Łeba",
+          heading: "Green Garden",
           lead: "Guest rooms 700 metres from the beach, with a garden and free parking."
         },
         about: {
           heading: "About the place",
           text: "For many years we have been welcoming guests into our home. The rooms are simple, clean and well kept, and the green garden is a place to unwind after a day at the beach. The port, the beach and the forest are just a short walk away."
+        },
+        area: {
+          heading: "Holidays in Łeba",
+          text: "Łeba is one of the most popular holiday destinations on the Baltic coast. From our guest house you can walk to the wide, sandy beach (700 m) and the port (350 m), and the forest begins just 50 m away. The moving dunes of Słowiński National Park are 8 km away and the railway station is 850 m from us, so it is easy to come for your holiday in Łeba by train too."
         },
         garden: {
           heading: "Garden and art",
@@ -234,8 +239,8 @@ window.SITE_I18N = {
       locale: "de-DE",
       ogLocale: "de_DE",
       ui: {
-        "meta.title": "AGRA Zielony Ogród Łeba | Gästezimmer in Strandnähe",
-        "meta.description": "AGRA Zielony Ogród in Łeba: Gästezimmer 700 m vom Strand, kostenloser Parkplatz und ein Garten voller handgemachter Kunst. Fotos ansehen und telefonisch nach freien Terminen fragen.",
+        "meta.title": "Gästezimmer in Łeba in Strandnähe | AGRA Zielony Ogród",
+        "meta.description": "Unterkunft in Łeba: Gästezimmer mit eigenem Bad, 700 m vom Strand, in einem grünen Garten mit kostenlosem Parkplatz. Planen Sie Ihren Urlaub in Łeba und fragen Sie nach freien Terminen.",
         "meta.imageAlt": "Gästehaus Zielony Ogród in Łeba, umgeben von Grün und blühendem Lavendel",
         skipLink: "Zum Inhalt springen",
         brandHome: "AGRA Zielony Ogród, Startseite",
@@ -293,12 +298,17 @@ window.SITE_I18N = {
           callToAction: "Freie Termine anfragen"
         },
         hero: {
-          eyebrow: "Łeba · Gästezimmer",
+          eyebrow: "Gästezimmer in Łeba",
+          heading: "Grüner Garten",
           lead: "Gästezimmer 700 Meter vom Strand, mit Garten und kostenlosem Parkplatz."
         },
         about: {
           heading: "Über unser Haus",
           text: "Seit vielen Jahren empfangen wir Gäste in unserem Haus. Die Zimmer sind schlicht, sauber und gepflegt, und im grünen Garten können Sie sich nach einem Tag am Strand erholen. Hafen, Strand und Wald erreichen Sie in wenigen Gehminuten."
+        },
+        area: {
+          heading: "Urlaub in Łeba",
+          text: "Łeba ist einer der beliebtesten Urlaubsorte an der polnischen Ostsee. Von uns aus erreichen Sie zu Fuß den breiten Sandstrand (700 m) und den Hafen (350 m), und der Wald beginnt nur 50 m vom Haus entfernt. Die Wanderdünen des Slowinzischen Nationalparks liegen 8 km entfernt, der Bahnhof nur 850 m – für Ihren Urlaub in Łeba können Sie also auch bequem mit dem Zug anreisen."
         },
         garden: {
           heading: "Garten und Kunst",
