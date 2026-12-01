@@ -149,6 +149,8 @@ The production URL is assumed to be `https://agraleba.pl/`. `index.html` contain
 
 Before publication, confirm the preferred host, redirect HTTP and alternate hosts to its HTTPS canonical URL, and review redirects from legacy Angular routes. Deploy `robots.txt`, `sitemap.xml`, `favicon.ico`, and the referenced image assets at their documented paths. Protect staging environments from indexing at the host level. After approved deployment, check the live page in Google Search Console and Rich Results Test and submit the sitemap. Local checks cannot confirm indexing, server responses, or social preview caches.
 
+`.htaccess` (Apache, `mod_rewrite`) redirects every request to the single canonical origin `https://agraleba.pl` (HTTPS, no `www`) while keeping query strings such as `?lang=en`, serves existing files unchanged, returns a real 404 for missing files with an extension, and 301-redirects any other path (for example legacy Angular routes like `/pokoje`) to the home page. HTML, JS, and CSS are sent with `Cache-Control: no-cache` so browsers revalidate them after a deployment. The rules were verified locally with the `httpd:2.4` Docker image. Back up the server's current `.htaccess` before replacing it, and confirm that the HTTPS certificate covers both `agraleba.pl` and `www.agraleba.pl`.
+
 The intended maintenance workflow is:
 
 1. Update the configuration and, when necessary, the referenced image files.

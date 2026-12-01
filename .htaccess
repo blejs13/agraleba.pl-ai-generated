@@ -1,0 +1,27 @@
+# agraleba.pl – statyczna strona na Apache (wymaga mod_rewrite).
+RewriteEngine On
+
+# 1. Jeden adres strony: zawsze HTTPS i bez "www". Parametry (?lang=en) zostają.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://agraleba.pl%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Istniejące pliki i katalogi serwuj bez zmian.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3. Brakujący plik (adres z rozszerzeniem, np. .jpg, .js) -> prawdziwy błąd 404.
+RewriteCond %{REQUEST_URI} \.[A-Za-z0-9]{1,5}$
+RewriteRule ^ - [R=404,L]
+
+# 4. Każdy inny adres (np. /pokoje ze starej strony) -> strona główna.
+RewriteRule ^ https://agraleba.pl/ [R=301,L]
+
+# HTML, JS i CSS zawsze sprawdzane na serwerze, żeby po aktualizacji
+# przeglądarka nie mieszała nowej i starej wersji plików.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
